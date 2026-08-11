@@ -11,8 +11,8 @@ import AdminLogin from '../views/admin/Login.vue'
 import AdminDashboard from '../views/admin/Dashboard.vue'
 import AdminOrders from '../views/admin/Orders.vue'
 import AdminMenu from '../views/admin/Menu.vue'
-import AdminTables from '../views/admin/Tables.vue'
-import AdminSettings from '../views/admin/Settings.vue'
+
+
 
 const router = createRouter({
   history: createWebHistory(),
@@ -56,16 +56,6 @@ const router = createRouter({
     {
       path: '/admin/menu',
       component: AdminMenu,
-      meta: { requiresAuth: true },
-    },
-    {
-      path: '/admin/tables',
-      component: AdminTables,
-      meta: { requiresAuth: true },
-    },
-    {
-      path: '/admin/settings',
-      component: AdminSettings,
       meta: { requiresAuth: true },
     },
   ],
