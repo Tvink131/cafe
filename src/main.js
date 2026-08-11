@@ -12,3 +12,16 @@ createApp(App)
   .use(router)
   .use(i18n)
   .mount('#app')
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js')
+      .then(() => {
+        console.log('Service Worker зарегистрирован')
+      })
+      .catch((error) => {
+        console.error('Ошибка Service Worker:', error)
+      })
+  })
+}
