@@ -57,31 +57,25 @@ try {
   } else {
     const subscriptionJson = subscription.toJSON()
 
-    const { data, error } = await supabase
-      .from('push_subscriptions')
-      .upsert(
-        {
-          cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
-          endpoint: subscription.endpoint,
-          p256dh: subscriptionJson.keys?.p256dh,
-          auth: subscriptionJson.keys?.auth,
-          order_id: order.id,
-        },
-        {
-          onConflict: 'endpoint',
-        }
-      )
-      .select('id, endpoint, order_id')
-      .single()
+    const { data, error } = await supabase.rpc(
+      'save_push_subscription',
+      {
+        p_cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
+        p_endpoint: subscription.endpoint,
+        p_p256dh: subscriptionJson.keys?.p256dh,
+        p_auth: subscriptionJson.keys?.auth,
+        p_order_id: order.id,
+      }
+    )
 
     if (error) {
       console.error(
-        'ОШИБКА ПРИВЯЗКИ PUSH:',
+        'ОШИБКА СОХРАНЕНИЯ PUSH:',
         error
       )
     } else {
       console.log(
-        'PUSH РЕАЛЬНО ПРИВЯЗАН:',
+        'PUSH ПРИВЯЗАН:',
         data
       )
     }
