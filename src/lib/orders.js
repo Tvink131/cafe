@@ -45,49 +45,61 @@ export async function createOrder({
   }
 
   // Привязываем текущую Push-подписку к заказу
-  try {
-    const registration = await navigator.serviceWorker.ready
+  // Привязываем текущую Push-подписку к заказу
+try {
+  const registration = await navigator.serviceWorker.ready
 
-    const subscription =
-      await registration.pushManager.getSubscription()
+  const subscription =
+    await registration.pushManager.getSubscription()
 
-    if (subscription) {
-      const endpoint = subscription.endpoint
+  if (subscription) {
+    const subscriptionJson = subscription.toJSON()
 
-      console.log(
-        'Текущий Push endpoint:',
-        endpoint
-      )
+    const endpoint = subscription.endpoint
+    const p256dh = subscriptionJson.keys?.p256dh
+    const auth = subscriptionJson.keys?.auth
 
-      const { error: pushError } = await supabase
+    if (!p256dh || !auth) {
+      console.error('Не удалось получить ключи Push-подписки')
+    } else {
+      const { data: pushData, error: pushError } = await supabase
         .from('push_subscriptions')
-        .update({
-          order_id: order.id,
-        })
-        .eq('endpoint', endpoint)
+        .upsert(
+          {
+            cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
+            endpoint,
+            p256dh,
+            auth,
+            order_id: order.id,
+          },
+          {
+            onConflict: 'endpoint',
+          }
+        )
+        .select()
+        .single()
 
       if (pushError) {
         console.error(
-          'Не удалось привязать Push к заказу:',
+          'Ошибка привязки Push:',
           pushError
         )
       } else {
         console.log(
-          'Push привязан к заказу:',
-          order.id
+          'Push успешно привязан:',
+          pushData
         )
       }
-    } else {
-      console.log(
-        'Push-подписка не найдена'
-      )
     }
-  } catch (error) {
-    console.error(
-      'Ошибка получения Push-подписки:',
-      error
-    )
+  } else {
+    console.log('Push-подписка не найдена')
   }
+} catch (error) {
+  console.error(
+    'Ошибка Push-подписки:',
+    error
+  )
+}
 
   return order
 }
