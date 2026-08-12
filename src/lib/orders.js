@@ -45,8 +45,10 @@ export async function createOrder({
   }
 
   // Привязываем текущую Push-подписку к заказу
+  // Привязываем текущую Push-подписку к заказу
 try {
   const registration = await navigator.serviceWorker.ready
+
   const subscription =
     await registration.pushManager.getSubscription()
 
@@ -57,23 +59,38 @@ try {
 
     const { data, error } = await supabase
       .from('push_subscriptions')
-      .update({
-        order_id: order.id,
-        p256dh: subscriptionJson.keys?.p256dh,
-        auth: subscriptionJson.keys?.auth,
-      })
-      .eq('endpoint', subscription.endpoint)
+      .upsert(
+        {
+          cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
+          endpoint: subscription.endpoint,
+          p256dh: subscriptionJson.keys?.p256dh,
+          auth: subscriptionJson.keys?.auth,
+          order_id: order.id,
+        },
+        {
+          onConflict: 'endpoint',
+        }
+      )
       .select('id, endpoint, order_id')
       .single()
 
     if (error) {
-      console.error('ОШИБКА ПРИВЯЗКИ PUSH:', error)
+      console.error(
+        'ОШИБКА ПРИВЯЗКИ PUSH:',
+        error
+      )
     } else {
-      console.log('PUSH РЕАЛЬНО ПРИВЯЗАН:', data)
+      console.log(
+        'PUSH РЕАЛЬНО ПРИВЯЗАН:',
+        data
+      )
     }
   }
 } catch (error) {
-  console.error('ОШИБКА PUSH:', error)
+  console.error(
+    'ОШИБКА PUSH:',
+    error
+  )
 }
 
   return order
