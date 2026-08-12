@@ -137,8 +137,8 @@ export default {
       waitingText: 'Ожидайте подтверждения',
       preparingTitle: 'Ваш заказ готовится',
       preparingText: 'Кухня уже занимается вашим заказом',
-      readyTitle: 'Ваш заказ готов! 🎉',
-      readyText: 'Можете забрать его',
+      readyTitle: 'Ваш заказ выдан! 🎉',
+    
     },
   },
 }

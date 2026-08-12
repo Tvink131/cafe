@@ -122,7 +122,7 @@ export default {
 
     accepted: 'Buyurtma qabul qilindi',
     preparing: 'Buyurtmangiz tayyorlanmoqda',
-    ready: 'Buyurtmangiz tayyor',
+    ready: 'Buyurtmangiz berildi',
 
     validationName: 'Ismingizni kiriting',
     validationTable: 'Stolni tanlang',
@@ -137,8 +137,8 @@ export default {
       waitingText: 'Tasdiqni kuting',
       preparingTitle: 'Buyurtmangiz tayyorlanmoqda',
       preparingText: 'Oshxona buyurtmangiz bilan ishlamoqda',
-      readyTitle: 'Buyurtmangiz tayyor! 🎉',
-      readyText: 'Uni olib ketishingiz mumkin',
+      readyTitle: 'Buyurtmangiz berildi! 🎉',
+
     },
   },
 }

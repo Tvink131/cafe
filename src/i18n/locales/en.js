@@ -137,8 +137,7 @@ export default {
       waitingText: 'Waiting for confirmation',
       preparingTitle: 'Your order is being prepared',
       preparingText: 'The kitchen is already working on your order',
-      readyTitle: 'Your order is ready! 🎉',
-      readyText: 'You can pick it up',
+      readyTitle: 'Your order is given! 🎉',
     },
   },
 }
