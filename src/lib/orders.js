@@ -42,19 +42,41 @@ export async function createOrder({
     throw itemsError
   }
 
-  const pushEndpoint = localStorage.getItem('push_endpoint')
+  try {
+  const registration = await navigator.serviceWorker.ready
 
-if (pushEndpoint) {
-  const { error: pushError } = await supabase
-    .from('push_subscriptions')
-    .update({
-      order_id: order.id,
-    })
-    .eq('endpoint', pushEndpoint)
+  const subscription =
+    await registration.pushManager.getSubscription()
 
-  if (pushError) {
-    console.error('Не удалось привязать Push к заказу:', pushError)
+  if (subscription) {
+    const endpoint = subscription.endpoint
+
+    const { error: pushError } = await supabase
+      .from('push_subscriptions')
+      .update({
+        order_id: order.id,
+      })
+      .eq('endpoint', endpoint)
+
+    if (pushError) {
+      console.error(
+        'Не удалось привязать Push к заказу:',
+        pushError
+      )
+    } else {
+      console.log(
+        'Push привязан к заказу:',
+        order.id
+      )
+    }
+  } else {
+    console.log('Push-подписка не найдена')
   }
+} catch (error) {
+  console.error(
+    'Ошибка получения Push-подписки:',
+    error
+  )
 }
 
   return order
