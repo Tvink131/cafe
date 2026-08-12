@@ -22,13 +22,13 @@ export async function createOrder({
     throw orderError
   }
 
-  // Создаём товары заказа
-  const orderItems = items.map((item) => ({
-    order_id: order.id,
-    menu_item_id: item.id,
-    quantity: item.quantity,
-    price: Number(item.price),
-  }))
+const orderItems = items.map(item => ({
+  order_id: order.id,
+  menu_item_id: item.id,
+  variant_id: item.variant_id || null,
+  quantity: item.quantity,
+  price: Number(item.price),
+}))
 
   const { error: itemsError } = await supabase
     .from('order_items')

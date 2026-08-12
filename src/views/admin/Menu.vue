@@ -47,9 +47,19 @@ async function loadData() {
 
   const [itemsResult, categoriesResult] = await Promise.all([
     supabase
-      .from('menu_items')
-      .select('*')
-      .order('sort_order', { ascending: true }),
+     .from('menu_items')
+.select(`
+  *,
+  menu_item_variants (
+    id,
+    name_ru,
+    name_uz,
+    name_en,
+    price,
+    sort_order
+  )
+`)
+.order('sort_order', { ascending: true }),
 
     supabase
       .from('menu_categories')
@@ -300,9 +310,35 @@ onMounted(loadData)
   {{ languageField(item, 'description') }}
 </p>
 
-            <p class="mt-4 text-lg font-bold">
-              {{ Number(item.price).toLocaleString() }} {{ t('common.currency') }}
-            </p>
+          <div class="mt-4">
+  <template v-if="item.menu_item_variants?.length">
+    <p class="mb-2 text-sm text-neutral-500">
+      Варианты:
+    </p>
+
+    <div class="space-y-1">
+      <div
+        v-for="variant in item.menu_item_variants"
+        :key="variant.id"
+        class="flex justify-between text-sm"
+      >
+        <span class="text-neutral-300">
+          {{ variant[`name_${locale}`] || variant.name_ru }}
+        </span>
+
+        <span class="font-bold">
+          {{ Number(variant.price).toLocaleString() }}
+          {{ t('common.currency') }}
+        </span>
+      </div>
+    </div>
+  </template>
+
+  <p v-else class="text-lg font-bold">
+    {{ Number(item.price).toLocaleString() }}
+    {{ t('common.currency') }}
+  </p>
+</div>
 
             <div class="mt-auto flex gap-2 pt-5">
 

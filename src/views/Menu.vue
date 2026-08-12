@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ShoppingCart, Plus } from 'lucide-vue-next'
+import { ShoppingCart, Plus, X } from 'lucide-vue-next'
 
 import { getCategories, getMenuItems } from '../lib/menu'
 import { useCartStore } from '../stores/cart'
@@ -14,6 +14,56 @@ const items = ref([])
 const selectedCategory = ref(null)
 const loading = ref(true)
 const error = ref(null)
+
+const selectedItem = ref(null)
+const selectedVariants = ref([])
+
+function openVariants(item) {
+  selectedItem.value = item
+  selectedVariant.value = null
+}
+
+function closeVariants() {
+  selectedItem.value = null
+  selectedVariants.value = []
+}
+
+function addToCart(item) {
+  if (item.menu_item_variants?.length) {
+    openVariants(item)
+    return
+  }
+
+  cart.addItem({
+    ...item,
+    variant_id: null,
+    variant_name: null,
+  })
+
+  console.log('Добавлено в корзину:', item.name_ru)
+}
+
+function addVariantToCart() {
+  if (!selectedItem.value || selectedVariants.value.length === 0) return
+
+  selectedVariants.value.forEach(variant => {
+    cart.addItem({
+      ...selectedItem.value,
+      variant_id: variant.id,
+      variant_name_ru: variant.name_ru,
+      variant_name_uz: variant.name_uz,
+      variant_name_en: variant.name_en,
+      price: Number(variant.price),
+    })
+  })
+
+  console.log(
+    'Добавлены варианты:',
+    selectedVariants.value
+  )
+
+  closeVariants()
+}
 
 const languageField = (item, field) => {
   return item[`${field}_${locale.value}`] || item[`${field}_ru`]
@@ -29,11 +79,7 @@ const filteredItems = computed(() => {
   )
 })
 
-function addToCart(item) {
-  cart.addItem(item)
-  console.log('Добавлено в корзину:', item.name_ru)
-  console.log('Корзина:', cart.items)
-}
+
 
 onMounted(async () => {
   try {
@@ -168,8 +214,16 @@ onMounted(async () => {
              <div class="mt-auto flex items-center justify-between gap-3 pt-5">
 
                 <span class="text-lg font-bold">
-                 {{ Number(item.price).toLocaleString() }} {{ t('common.currency') }}
-                </span>
+  <template v-if="item.menu_item_variants?.length">
+    от {{ Math.min(...item.menu_item_variants.map(v => Number(v.price))).toLocaleString() }}
+  </template>
+
+  <template v-else>
+    {{ Number(item.price).toLocaleString() }}
+  </template>
+
+  {{ t('common.currency') }}
+</span>
 
                 <button
                   @click="addToCart(item)"
@@ -190,6 +244,67 @@ onMounted(async () => {
       </template>
 
     </div>
+    <div
+  v-if="selectedItem"
+  class="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-4 sm:items-center"
+  @click.self="closeVariants"
+>
+  <div
+    class="w-full max-w-md rounded-2xl border border-neutral-800 bg-neutral-900 p-5"
+  >
+    <div class="mb-5 flex items-center justify-between">
+      <h2 class="text-xl font-bold">
+        {{ languageField(selectedItem, 'name') }}
+      </h2>
+
+      <button
+        @click="closeVariants"
+        class="rounded-xl p-2 hover:bg-neutral-800"
+      >
+        <X :size="20" />
+      </button>
+    </div>
+
+    <p class="mb-3 text-neutral-400">
+      Выберите вариант:
+    </p>
+
+    <div class="space-y-2">
+      <button
+        v-for="variant in selectedItem.menu_item_variants"
+        :key="variant.id"
+        @click="
+  selectedVariants.includes(variant)
+    ? selectedVariants.splice(selectedVariants.indexOf(variant), 1)
+    : selectedVariants.push(variant)
+"
+        class="flex w-full items-center justify-between rounded-xl border p-4 text-left transition"
+        :class="
+  selectedVariants.some(v => v.id === variant.id)
+    ? 'border-white bg-white text-black'
+    : 'border-neutral-700 bg-neutral-800 hover:bg-neutral-700'
+"
+      >
+        <span>
+          {{ variant[`name_${locale}`] || variant.name_ru }}
+        </span>
+
+        <span class="font-bold">
+          {{ Number(variant.price).toLocaleString() }}
+          {{ t('common.currency') }}
+        </span>
+      </button>
+    </div>
+
+    <button
+      @click="addVariantToCart"
+     :disabled="selectedVariants.length === 0"
+      class="mt-5 w-full rounded-xl bg-white py-4 font-semibold text-black disabled:cursor-not-allowed disabled:opacity-40"
+    >
+      Добавить в корзину
+    </button>
+  </div>
+</div>
 
   </main>
 </template>

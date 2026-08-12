@@ -4,50 +4,60 @@ import { computed, ref } from 'vue'
 export const useCartStore = defineStore('cart', () => {
   const items = ref([])
 
-  function addItem(product) {
-    const existing = items.value.find(
-      item => item.id === product.id
-    )
+ function addItem(product) {
+  const existing = items.value.find(
+    item =>
+      item.id === product.id &&
+      item.variant_id === product.variant_id
+  )
 
-    if (existing) {
-      existing.quantity += 1
-    } else {
-      items.value.push({
-        ...product,
-        quantity: 1,
-      })
-    }
+  if (existing) {
+    existing.quantity += 1
+  } else {
+    items.value.push({
+      ...product,
+      quantity: 1,
+    })
   }
+}
 
-  function increase(productId) {
-    const item = items.value.find(
-      item => item.id === productId
-    )
+function increase(productId, variantId = null) {
+  const item = items.value.find(
+    item =>
+      item.id === productId &&
+      item.variant_id === variantId
+  )
 
-    if (item) {
-      item.quantity += 1
-    }
+  if (item) {
+    item.quantity += 1
   }
+}
 
-  function decrease(productId) {
-    const item = items.value.find(
-      item => item.id === productId
-    )
+ function decrease(productId, variantId = null) {
+  const item = items.value.find(
+    item =>
+      item.id === productId &&
+      item.variant_id === variantId
+  )
 
-    if (!item) return
+  if (!item) return
 
-    if (item.quantity > 1) {
-      item.quantity -= 1
-    } else {
-      removeItem(productId)
-    }
+  if (item.quantity > 1) {
+    item.quantity -= 1
+  } else {
+    removeItem(productId, variantId)
   }
+}
 
-  function removeItem(productId) {
-    items.value = items.value.filter(
-      item => item.id !== productId
-    )
-  }
+ function removeItem(productId, variantId = null) {
+  items.value = items.value.filter(
+    item =>
+      !(
+        item.id === productId &&
+        item.variant_id === variantId
+      )
+  )
+}
 
   function clearCart() {
     items.value = []

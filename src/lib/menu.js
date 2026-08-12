@@ -14,7 +14,17 @@ export async function getCategories() {
 export async function getMenuItems() {
   const { data, error } = await supabase
     .from('menu_items')
-    .select('*')
+    .select(`
+      *,
+      menu_item_variants (
+        id,
+        name_ru,
+        name_uz,
+        name_en,
+        price,
+        sort_order
+      )
+    `)
     .eq('is_available', true)
     .order('sort_order', { ascending: true })
 

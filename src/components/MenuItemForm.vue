@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue'
-import { X, Upload, Plus } from 'lucide-vue-next'
+import { X, Upload, Plus, Trash2 } from 'lucide-vue-next'
 import { supabase } from '../lib/supabase'
 import { useI18n } from 'vue-i18n'
 
@@ -26,6 +26,26 @@ const emit = defineEmits(['close', 'saved'])
 const loading = ref(false)
 const imageFile = ref(null)
 const imagePreview = ref(null)
+
+const variants = ref([])
+
+function addVariant() {
+  variants.value.push({
+    name_ru: '',
+    name_uz: '',
+    name_en: '',
+    price: '',
+    sort_order: variants.value.length,
+  })
+}
+
+function removeVariant(index) {
+  variants.value.splice(index, 1)
+
+  variants.value.forEach((variant, index) => {
+    variant.sort_order = index
+  })
+}
 
 const localCategories = ref([...props.categories])
 
@@ -109,8 +129,27 @@ const form = ref({
 
 watch(
   () => props.item,
-  (item) => {
-    if (!item) return
+  async (item) => {
+    variants.value = []
+
+    if (!item) {
+      form.value = {
+        name_ru: '',
+        name_uz: '',
+        name_en: '',
+
+        description_ru: '',
+        description_uz: '',
+        description_en: '',
+
+        price: '',
+        category_id: '',
+        is_available: true,
+      }
+
+      imagePreview.value = null
+      return
+    }
 
     form.value = {
       name_ru: item.name_ru || '',
@@ -127,6 +166,26 @@ watch(
     }
 
     imagePreview.value = item.image_url || null
+
+    const { data, error } = await supabase
+      .from('menu_item_variants')
+      .select(`
+        id,
+        name_ru,
+        name_uz,
+        name_en,
+        price,
+        sort_order
+      `)
+      .eq('menu_item_id', item.id)
+      .order('sort_order', { ascending: true })
+
+    if (error) {
+      console.error('Ошибка загрузки вариантов:', error)
+      return
+    }
+
+    variants.value = data || []
   },
   { immediate: true }
 )
@@ -204,20 +263,60 @@ async function save() {
       data.image_url = imageUrl
     }
 
-    if (props.item) {
-      const { error } = await supabase
-        .from('menu_items')
-        .update(data)
-        .eq('id', props.item.id)
+let menuItemId
 
-      if (error) throw error
-    } else {
-      const { error } = await supabase
-        .from('menu_items')
-        .insert(data)
+if (props.item) {
+  const { error } = await supabase
+    .from('menu_items')
+    .update(data)
+    .eq('id', props.item.id)
 
-      if (error) throw error
-    }
+  if (error) throw error
+
+  menuItemId = props.item.id
+} else {
+  const { data: newItem, error } = await supabase
+    .from('menu_items')
+    .insert(data)
+    .select()
+    .single()
+
+  if (error) throw error
+
+  menuItemId = newItem.id
+}
+
+// Удаляем старые варианты
+const { error: deleteVariantsError } = await supabase
+  .from('menu_item_variants')
+  .delete()
+  .eq('menu_item_id', menuItemId)
+
+if (deleteVariantsError) {
+  throw deleteVariantsError
+}
+
+// Добавляем новые варианты
+const validVariants = variants.value
+  .filter(variant => variant.name_ru.trim() && variant.price)
+  .map((variant, index) => ({
+    menu_item_id: menuItemId,
+    name_ru: variant.name_ru.trim(),
+    name_uz: variant.name_uz?.trim() || variant.name_ru.trim(),
+    name_en: variant.name_en?.trim() || variant.name_ru.trim(),
+    price: Number(variant.price),
+    sort_order: index,
+  }))
+
+if (validVariants.length > 0) {
+  const { error: variantsError } = await supabase
+    .from('menu_item_variants')
+    .insert(validVariants)
+
+  if (variantsError) {
+    throw variantsError
+  }
+}
 
     emit('saved')
     emit('close')
@@ -368,6 +467,77 @@ async function save() {
           </div>
 
           <div>
+            <div class="md:col-span-2">
+  <div class="mb-3 flex items-center justify-between">
+    <label class="font-medium">
+      Размеры / варианты
+    </label>
+
+    <button
+      type="button"
+      @click="addVariant"
+      class="flex items-center gap-2 rounded-xl bg-neutral-800 px-4 py-2 hover:bg-neutral-700"
+    >
+      <Plus :size="18" />
+      Добавить вариант
+    </button>
+  </div>
+
+  <div
+    v-if="variants.length === 0"
+    class="rounded-xl border border-dashed border-neutral-700 p-4 text-sm text-neutral-500"
+  >
+    Если у блюда нет вариантов — оставь пустым.
+  </div>
+
+  <div
+    v-for="(variant, index) in variants"
+    :key="variant.id || index"
+    class="mb-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4"
+  >
+    <div class="grid gap-3 md:grid-cols-3">
+
+      <input
+        v-model="variant.name_ru"
+        class="input"
+        placeholder="Название RU, например 25 см"
+      />
+
+      <input
+        v-model="variant.name_uz"
+        class="input"
+        placeholder="Название UZ"
+      />
+
+      <input
+        v-model="variant.name_en"
+        class="input"
+        placeholder="Название EN"
+      />
+
+    </div>
+
+    <div class="mt-3 flex gap-3">
+
+      <input
+        v-model="variant.price"
+        type="number"
+        min="0"
+        class="input"
+        placeholder="Цена"
+      />
+
+      <button
+        type="button"
+        @click="removeVariant(index)"
+        class="shrink-0 rounded-xl bg-red-500/10 px-4 text-red-400 hover:bg-red-500/20"
+      >
+        <Trash2 :size="20" />
+      </button>
+
+    </div>
+  </div>
+</div>
   <label>{{ t('menu.form.category') }}</label>
 
   <div class="mt-2 flex gap-2">

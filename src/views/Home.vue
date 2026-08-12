@@ -103,7 +103,7 @@ function changeLanguage(language) {
           </div>
 
           <span class="text-lg font-bold">
-            Cafe
+            Sug'diyona cafe
           </span>
 
         </div>
@@ -178,7 +178,7 @@ function changeLanguage(language) {
         <p
           class="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-neutral-500"
         >
-          кафе
+          Кафе "Sug'diyona"
         </p>
 
 

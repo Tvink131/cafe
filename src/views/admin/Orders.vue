@@ -26,16 +26,24 @@ const { data, error } = await supabase
   .from('orders')
   .select(`
     *,
-    order_items (
-      id,
-      quantity,
-      price,
-      menu_item:menu_items (
-        name_ru,
-        name_uz,
-        name_en
-      )
-    )
+   order_items (
+  id,
+  quantity,
+  price,
+  variant_id,
+
+  menu_item:menu_items (
+    name_ru,
+    name_uz,
+    name_en
+  ),
+
+  variant:menu_item_variants (
+    name_ru,
+    name_uz,
+    name_en
+  )
+)
   `)
   .in('status', ['new', 'preparing'])
   .order('created_at', { ascending: false })
@@ -219,10 +227,18 @@ onUnmounted(() => {
                 :key="item.id"
                 class="flex justify-between rounded-xl bg-neutral-800/60 px-4 py-3"
               >
-                <span>
-                  {{ item.menu_item?.[`name_${locale.value}`] || item.menu_item?.name_ru || t('admin.orders.defaultDish') }}
-                  × {{ item.quantity }}
-                </span>
+              <span>
+  {{ item.menu_item?.[`name_${locale.value}`] || item.menu_item?.name_ru || t('admin.orders.defaultDish') }}
+
+  <span
+    v-if="item.variant"
+    class="ml-2 text-neutral-400"
+  >
+    — {{ item.variant[`name_${locale.value}`] || item.variant.name_ru }}
+  </span>
+
+  × {{ item.quantity }}
+</span>
 
                 <span>
                   {{ (Number(item.price) * item.quantity).toLocaleString() }}

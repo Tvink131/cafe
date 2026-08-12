@@ -63,7 +63,7 @@ const cart = useCartStore()
 
           <div
             v-for="item in cart.items"
-            :key="item.id"
+            :key="`${item.id}-${item.variant_id || 'default'}`"
             class="flex items-center justify-between gap-4 rounded-2xl border border-neutral-800 bg-neutral-900 p-5"
           >
 
@@ -71,6 +71,13 @@ const cart = useCartStore()
               <h2 class="font-semibold">
               {{ languageField(item, 'name') }}
               </h2>
+
+              <p
+  v-if="item.variant_id"
+  class="mt-1 text-sm text-neutral-400"
+>
+  {{ item[`variant_name_${locale}`] || item.variant_name_ru }}
+</p>
 
               <p class="mt-1 text-sm text-neutral-400">
                {{ Number(item.price).toLocaleString() }} {{ t('common.currency') }}
@@ -80,7 +87,7 @@ const cart = useCartStore()
             <div class="flex items-center gap-3">
 
               <button
-                @click="cart.decrease(item.id)"
+                @click="cart.decrease(item.id, item.variant_id)"
                 class="h-9 w-9 rounded-lg bg-neutral-800 hover:bg-neutral-700"
               >
                 −
@@ -91,14 +98,14 @@ const cart = useCartStore()
               </span>
 
               <button
-                @click="cart.increase(item.id)"
+                @click="cart.increase(item.id, item.variant_id)"
                 class="h-9 w-9 rounded-lg bg-neutral-800 hover:bg-neutral-700"
               >
                 +
               </button>
 
               <button
-                @click="cart.removeItem(item.id)"
+               @click="cart.removeItem(item.id, item.variant_id)"
                 class="ml-2 text-red-400 hover:text-red-300"
               >
                 <Trash2 :size="19" />
