@@ -6,6 +6,7 @@ export async function createOrder({
   comment,
   items,
 }) {
+  // Создаём заказ
   const { data: order, error: orderError } = await supabase
     .from('orders')
     .insert({
@@ -21,7 +22,8 @@ export async function createOrder({
     throw orderError
   }
 
-  const orderItems = items.map(item => ({
+  // Создаём товары заказа
+  const orderItems = items.map((item) => ({
     order_id: order.id,
     menu_item_id: item.id,
     quantity: item.quantity,
@@ -33,7 +35,7 @@ export async function createOrder({
     .insert(orderItems)
 
   if (itemsError) {
-    // Если товары не записались, удаляем созданный заказ
+    // Если товары не записались — удаляем заказ
     await supabase
       .from('orders')
       .delete()
@@ -42,42 +44,50 @@ export async function createOrder({
     throw itemsError
   }
 
+  // Привязываем текущую Push-подписку к заказу
   try {
-  const registration = await navigator.serviceWorker.ready
+    const registration = await navigator.serviceWorker.ready
 
-  const subscription =
-    await registration.pushManager.getSubscription()
+    const subscription =
+      await registration.pushManager.getSubscription()
 
-  if (subscription) {
-    const endpoint = subscription.endpoint
+    if (subscription) {
+      const endpoint = subscription.endpoint
 
-    const { error: pushError } = await supabase
-      .from('push_subscriptions')
-      .update({
-        order_id: order.id,
-      })
-      .eq('endpoint', endpoint)
-
-    if (pushError) {
-      console.error(
-        'Не удалось привязать Push к заказу:',
-        pushError
+      console.log(
+        'Текущий Push endpoint:',
+        endpoint
       )
+
+      const { error: pushError } = await supabase
+        .from('push_subscriptions')
+        .update({
+          order_id: order.id,
+        })
+        .eq('endpoint', endpoint)
+
+      if (pushError) {
+        console.error(
+          'Не удалось привязать Push к заказу:',
+          pushError
+        )
+      } else {
+        console.log(
+          'Push привязан к заказу:',
+          order.id
+        )
+      }
     } else {
       console.log(
-        'Push привязан к заказу:',
-        order.id
+        'Push-подписка не найдена'
       )
     }
-  } else {
-    console.log('Push-подписка не найдена')
+  } catch (error) {
+    console.error(
+      'Ошибка получения Push-подписки:',
+      error
+    )
   }
-} catch (error) {
-  console.error(
-    'Ошибка получения Push-подписки:',
-    error
-  )
-}
 
   return order
 }

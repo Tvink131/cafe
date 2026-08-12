@@ -1,5 +1,12 @@
 import webpush from 'npm:web-push'
 
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers':
+    'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!
 const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
@@ -13,17 +20,26 @@ webpush.setVapidDetails(
 )
 
 Deno.serve(async (req) => {
+  // CORS preflight
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', {
+      headers: corsHeaders,
+    })
+  }
+
   try {
     const { orderId } = await req.json()
 
     if (!orderId) {
       return Response.json(
         { error: 'orderId is required' },
-        { status: 400 }
+        {
+          status: 400,
+          headers: corsHeaders,
+        }
       )
     }
 
-    // Получаем подписки клиента
     const response = await fetch(
       `${supabaseUrl}/rest/v1/push_subscriptions?order_id=eq.${orderId}&select=*`,
       {
@@ -41,15 +57,16 @@ Deno.serve(async (req) => {
 
       return Response.json(
         { error: text },
-        { status: 500 }
+        {
+          status: 500,
+          headers: corsHeaders,
+        }
       )
     }
 
     const subscriptions = await response.json()
 
-    console.log(
-      `Найдено подписок: ${subscriptions.length}`
-    )
+    console.log(`Найдено подписок: ${subscriptions.length}`)
 
     const payload = JSON.stringify({
       title: 'Заказ готов! 🔔',
@@ -73,26 +90,27 @@ Deno.serve(async (req) => {
         )
 
         results.push({
-          endpoint: subscription.endpoint,
           success: true,
         })
       } catch (error) {
-        console.error(
-          'Ошибка отправки Push:',
-          error
-        )
+        console.error('Ошибка отправки Push:', error)
 
         results.push({
-          endpoint: subscription.endpoint,
           success: false,
+          error: String(error),
         })
       }
     }
 
-    return Response.json({
-      success: true,
-      sent: results,
-    })
+    return Response.json(
+      {
+        success: true,
+        sent: results,
+      },
+      {
+        headers: corsHeaders,
+      }
+    )
   } catch (error) {
     console.error(error)
 
@@ -101,7 +119,10 @@ Deno.serve(async (req) => {
         success: false,
         error: String(error),
       },
-      { status: 500 }
+      {
+        status: 500,
+        headers: corsHeaders,
+      }
     )
   }
 })
