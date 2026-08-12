@@ -13,7 +13,6 @@ const { t } = useI18n()
 <template>
   <main class="min-h-screen bg-neutral-950 text-white">
 
-    <!-- Верхняя часть -->
     <header class="border-b border-neutral-800">
       <div
         class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5"
@@ -39,7 +38,6 @@ const { t } = useI18n()
     </header>
 
 
-    <!-- Контент -->
     <section class="px-5 py-10">
 
       <div class="mx-auto max-w-6xl">
@@ -59,10 +57,8 @@ const { t } = useI18n()
         </div>
 
 
-        <!-- Кнопки -->
         <div class="grid gap-5 sm:grid-cols-2">
 
-          <!-- Заказы -->
           <router-link
             to="/admin/orders"
             class="group rounded-3xl border border-neutral-800 bg-neutral-900 p-6 transition duration-300 hover:-translate-y-1 hover:border-neutral-700 hover:bg-neutral-800"
@@ -98,7 +94,6 @@ const { t } = useI18n()
           </router-link>
 
 
-          <!-- Меню -->
           <router-link
             to="/admin/menu"
             class="group rounded-3xl border border-neutral-800 bg-neutral-900 p-6 transition duration-300 hover:-translate-y-1 hover:border-neutral-700 hover:bg-neutral-800"

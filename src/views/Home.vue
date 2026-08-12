@@ -91,11 +91,9 @@ function changeLanguage(language) {
 <template>
   <main class="min-h-screen bg-neutral-950 text-white">
 
-    <!-- Верхняя панель -->
     <header class="absolute left-0 right-0 top-0 z-50">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
 
-        <!-- Логотип -->
         <div class="flex items-center gap-3">
 
           <div
@@ -112,7 +110,6 @@ function changeLanguage(language) {
 
        <div class="flex items-center gap-2">
 
-  <!-- Админка -->
 <router-link
   to="/admin"
   class="flex h-10 items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/80 px-3 text-sm font-medium text-neutral-400 backdrop-blur transition hover:border-neutral-600 hover:text-white"
@@ -121,7 +118,6 @@ function changeLanguage(language) {
   <span>Admin</span>
 </router-link>
 
-  <!-- Язык -->
   <div
     class="flex h-10 items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/80 px-3 backdrop-blur"
   >
@@ -157,12 +153,10 @@ function changeLanguage(language) {
     </header>
 
 
-    <!-- Главный экран -->
     <section
       class="relative flex min-h-screen items-center overflow-hidden px-5 py-24"
     >
 
-      <!-- Декоративное свечение -->
       <div
         class="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.035] blur-3xl"
       />
@@ -171,7 +165,6 @@ function changeLanguage(language) {
         class="relative mx-auto w-full max-w-3xl text-center"
       >
 
-        <!-- Иконка -->
         <div
           class="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-[2rem] border border-neutral-800 bg-neutral-900 shadow-2xl"
         >
@@ -182,7 +175,6 @@ function changeLanguage(language) {
         </div>
 
 
-        <!-- Название кафе -->
         <p
           class="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-neutral-500"
         >
@@ -190,7 +182,6 @@ function changeLanguage(language) {
         </p>
 
 
-        <!-- Заголовок -->
         <h1
           class="text-4xl font-bold tracking-tight sm:text-6xl"
         >
@@ -198,7 +189,6 @@ function changeLanguage(language) {
         </h1>
 
 
-        <!-- Описание -->
         <p
           class="mx-auto mt-6 max-w-xl text-base leading-7 text-neutral-400 sm:text-lg"
         >
@@ -206,7 +196,7 @@ function changeLanguage(language) {
         </p>
 
 
-        <!-- Кнопка -->
+      
         <router-link
           to="/menu"
           class="group mx-auto mt-9 flex w-full max-w-sm items-center justify-center gap-3 rounded-2xl bg-white px-6 py-4 text-base font-semibold text-black shadow-xl transition duration-300 hover:scale-[1.02] hover:bg-neutral-200 active:scale-[0.98] sm:w-auto"
@@ -222,7 +212,7 @@ function changeLanguage(language) {
 
 
 
-        <!-- Маленькая подпись -->
+    
         <p class="mt-5 text-xs text-neutral-600">
           {{ currentContent.popular }}
         </p>
@@ -230,7 +220,6 @@ function changeLanguage(language) {
       </div>
 
     </section>
-<!-- Уведомления -->
 <Transition
   enter-active-class="transition duration-300 ease-out"
   enter-from-class="translate-y-10 opacity-0"

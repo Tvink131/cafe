@@ -98,7 +98,6 @@ onUnmounted(() => {
 
     <div class="mx-auto max-w-xl">
 
-      <!-- Загрузка -->
       <div
         v-if="loading"
         class="py-20 text-center text-neutral-400"
@@ -106,7 +105,6 @@ onUnmounted(() => {
         {{ t('order.loading') }}
       </div>
 
-      <!-- Ошибка -->
       <div
         v-else-if="error"
         class="rounded-2xl bg-red-500/10 p-6 text-center text-red-400"
@@ -114,10 +112,8 @@ onUnmounted(() => {
         {{ error }}
       </div>
 
-      <!-- Заказ -->
       <div v-else-if="order">
 
-        <!-- Заголовок -->
         <div class="text-center">
 
           <div
@@ -136,12 +132,10 @@ onUnmounted(() => {
 
         </div>
 
-        <!-- Статус -->
         <div
           class="mt-10 rounded-3xl border border-neutral-800 bg-neutral-900 p-8 text-center"
         >
 
-          <!-- Ожидание -->
           <template v-if="statusInfo.type === 'waiting'">
 
             <Clock
@@ -159,7 +153,6 @@ onUnmounted(() => {
 
           </template>
 
-          <!-- Готовится -->
           <template v-else-if="statusInfo.type === 'preparing'">
 
             <ChefHat
@@ -177,7 +170,6 @@ onUnmounted(() => {
 
           </template>
 
-          <!-- Готов -->
           <template v-else-if="statusInfo.type === 'ready'">
 
             <CheckCircle
@@ -197,7 +189,6 @@ onUnmounted(() => {
 
         </div>
 
-        <!-- Информация о заказе -->
         <div
           class="mt-5 rounded-2xl border border-neutral-800 bg-neutral-900 p-5"
         >

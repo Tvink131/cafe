@@ -51,7 +51,6 @@ onMounted(async () => {
 <template>
   <main class="min-h-screen bg-neutral-950 text-white">
     
-    <!-- Верхняя панель -->
     <header class="sticky top-0 z-50 border-b border-neutral-800 bg-neutral-950/95 backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
 
@@ -59,7 +58,6 @@ onMounted(async () => {
           Cafe
         </h1>
 
-        <!-- Корзина -->
         <router-link
           to="/cart"
           class="relative flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 font-medium text-black transition hover:scale-105"
@@ -95,7 +93,7 @@ onMounted(async () => {
 
       <template v-else>
 
-        <!-- Категории -->
+
         <div class="mb-8 flex gap-3 overflow-x-auto pb-2">
 
           <button
@@ -126,7 +124,7 @@ onMounted(async () => {
 
         </div>
 
-        <!-- Блюда -->
+
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
          <article

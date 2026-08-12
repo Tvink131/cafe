@@ -90,7 +90,6 @@ if (cart.items.length === 0) {
         class="mt-8 space-y-6"
       >
 
-        <!-- Имя -->
         <div>
           <label class="mb-2 flex items-center gap-2 text-sm">
             <User :size="18" />
@@ -104,7 +103,6 @@ if (cart.items.length === 0) {
           />
         </div>
 
-        <!-- Столик -->
         <div>
           <label class="mb-2 flex items-center gap-2 text-sm">
             <Armchair :size="18" />
@@ -129,7 +127,6 @@ if (cart.items.length === 0) {
           </select>
         </div>
 
-        <!-- Комментарий -->
         <div>
           <label class="mb-2 flex items-center gap-2 text-sm">
             <MessageSquare :size="18" />
@@ -144,7 +141,6 @@ if (cart.items.length === 0) {
           />
         </div>
 
-        <!-- Ошибка -->
         <p
           v-if="error"
           class="rounded-xl bg-red-500/10 p-4 text-red-400"
@@ -152,7 +148,7 @@ if (cart.items.length === 0) {
           {{ error }}
         </p>
 
-        <!-- Итого -->
+
         <div class="rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
 
           <div class="flex justify-between">

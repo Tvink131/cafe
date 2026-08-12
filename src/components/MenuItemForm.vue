@@ -235,7 +235,6 @@ async function save() {
 
     <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-neutral-800 bg-neutral-950">
 
-      <!-- Header -->
       <div class="flex items-center justify-between border-b border-neutral-800 p-6">
 
         <h2 class="text-2xl font-bold">
@@ -256,7 +255,6 @@ async function save() {
         class="space-y-6 p-6"
       >
 
-        <!-- Фото -->
         <div>
 
           <label class="mb-3 block font-medium">
@@ -296,7 +294,6 @@ async function save() {
 
         </div>
 
-        <!-- Названия -->
         <div class="grid gap-4 md:grid-cols-3">
 
           <div>
@@ -328,7 +325,6 @@ async function save() {
 
         </div>
 
-        <!-- Описания -->
         <div class="grid gap-4 md:grid-cols-3">
 
           <div>
@@ -357,7 +353,6 @@ async function save() {
 
         </div>
 
-        <!-- Цена + категория -->
         <div class="grid gap-4 md:grid-cols-2">
 
           <div>
@@ -408,7 +403,6 @@ async function save() {
 
         </div>
 
-        <!-- Доступность -->
         <label class="flex cursor-pointer items-center gap-3">
 
           <input

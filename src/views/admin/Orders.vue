@@ -172,7 +172,6 @@ onUnmounted(() => {
           class="rounded-2xl border border-neutral-800 bg-neutral-900 p-6"
         >
 
-          <!-- Верх -->
           <div class="flex flex-wrap items-start justify-between gap-4">
 
             <div>
@@ -207,7 +206,6 @@ onUnmounted(() => {
 
           </div>
 
-          <!-- Товары -->
           <div class="mt-6 border-t border-neutral-800 pt-5">
 
             <h3 class="mb-3 font-semibold">
@@ -236,7 +234,6 @@ onUnmounted(() => {
 
           </div>
 
-          <!-- Кнопки -->
          <div class="mt-6 flex gap-3">
 
   <button
