@@ -31,6 +31,8 @@ export default {
     deleteItemConfirm: 'Are you sure you want to delete this dish?',
     itemDeleteFailed: 'Failed to delete dish',
     variants: 'Variants:',
+    chooseVariant: 'Select a variant:',
+    addToCart: 'Add to cart',
 
     form: {
       addTitle: 'Add dish',

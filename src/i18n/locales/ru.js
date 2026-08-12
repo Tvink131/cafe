@@ -31,6 +31,8 @@ export default {
     deleteItemConfirm: 'Вы действительно хотите удалить это блюдо?',
     itemDeleteFailed: 'Не удалось удалить блюдо',
     variants: 'Варианты:',
+    chooseVariant: 'Выберите вариант:',
+    addToCart: 'Добавить в корзину',
 
     form: {
       addTitle: 'Добавить блюдо',

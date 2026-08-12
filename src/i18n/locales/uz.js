@@ -31,6 +31,8 @@ export default {
     deleteItemConfirm: 'Haqiqatan ham bu taomni o\'chirmoqchimisiz?',
     itemDeleteFailed: 'Taom o\'chirib bo\'lmadi',
     variants: 'Variantlar:',
+    chooseVariant: 'Variantni tanlang:',
+    addToCart: 'Savatga qo\'shish',
 
     form: {
       addTitle: 'Taom qo‘shish',

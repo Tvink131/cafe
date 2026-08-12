@@ -20,7 +20,11 @@ const selectedVariants = ref([])
 
 function openVariants(item) {
   selectedItem.value = item
-  selectedVariant.value = null
+  selectedVariants.value = []
+}
+
+function getVariantName(variant) {
+  return variant[`name_${locale.value}`] || variant.name_ru || ''
 }
 
 function closeVariants() {
@@ -211,6 +215,29 @@ onMounted(async () => {
   {{ languageField(item, 'description') }}
 </p>
 
+             <div v-if="item.menu_item_variants?.length" class="mt-3 border-t border-neutral-800 pt-3">
+  <p class="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500">
+    {{ t('menu.variants') }}
+  </p>
+
+  <div class="space-y-1.5">
+    <div
+      v-for="variant in item.menu_item_variants"
+      :key="variant.id"
+      class="flex items-center justify-between gap-3 text-sm"
+    >
+      <span class="text-neutral-300">
+        {{ getVariantName(variant) }}
+      </span>
+
+      <span class="font-medium text-white">
+        {{ Number(variant.price).toLocaleString() }}
+        {{ t('common.currency') }}
+      </span>
+    </div>
+  </div>
+</div>
+
              <div class="mt-auto flex items-center justify-between gap-3 pt-5">
 
                 <span class="text-lg font-bold">
@@ -266,7 +293,7 @@ onMounted(async () => {
     </div>
 
     <p class="mb-3 text-neutral-400">
-      Выберите вариант:
+      {{ t('menu.chooseVariant') }}
     </p>
 
     <div class="space-y-2">
@@ -286,7 +313,7 @@ onMounted(async () => {
 "
       >
         <span>
-          {{ variant[`name_${locale}`] || variant.name_ru }}
+          {{ getVariantName(variant) }}
         </span>
 
         <span class="font-bold">
@@ -301,7 +328,7 @@ onMounted(async () => {
      :disabled="selectedVariants.length === 0"
       class="mt-5 w-full rounded-xl bg-white py-4 font-semibold text-black disabled:cursor-not-allowed disabled:opacity-40"
     >
-      Добавить в корзину
+      {{ t('menu.addToCart') }}
     </button>
   </div>
 </div>
