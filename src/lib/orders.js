@@ -45,60 +45,35 @@ export async function createOrder({
   }
 
   // Привязываем текущую Push-подписку к заказу
-  // Привязываем текущую Push-подписку к заказу
 try {
   const registration = await navigator.serviceWorker.ready
-
   const subscription =
     await registration.pushManager.getSubscription()
 
-  if (subscription) {
+  if (!subscription) {
+    console.log('Push-подписка не найдена')
+  } else {
     const subscriptionJson = subscription.toJSON()
 
-    const endpoint = subscription.endpoint
-    const p256dh = subscriptionJson.keys?.p256dh
-    const auth = subscriptionJson.keys?.auth
+    const { data, error } = await supabase
+      .from('push_subscriptions')
+      .update({
+        order_id: order.id,
+        p256dh: subscriptionJson.keys?.p256dh,
+        auth: subscriptionJson.keys?.auth,
+      })
+      .eq('endpoint', subscription.endpoint)
+      .select('id, endpoint, order_id')
+      .single()
 
-    if (!p256dh || !auth) {
-      console.error('Не удалось получить ключи Push-подписки')
+    if (error) {
+      console.error('ОШИБКА ПРИВЯЗКИ PUSH:', error)
     } else {
-      const { data: pushData, error: pushError } = await supabase
-        .from('push_subscriptions')
-        .upsert(
-          {
-            cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
-            endpoint,
-            p256dh,
-            auth,
-            order_id: order.id,
-          },
-          {
-            onConflict: 'endpoint',
-          }
-        )
-        .select()
-        .single()
-
-      if (pushError) {
-        console.error(
-          'Ошибка привязки Push:',
-          pushError
-        )
-      } else {
-        console.log(
-          'Push успешно привязан:',
-          pushData
-        )
-      }
+      console.log('PUSH РЕАЛЬНО ПРИВЯЗАН:', data)
     }
-  } else {
-    console.log('Push-подписка не найдена')
   }
 } catch (error) {
-  console.error(
-    'Ошибка Push-подписки:',
-    error
-  )
+  console.error('ОШИБКА PUSH:', error)
 }
 
   return order
