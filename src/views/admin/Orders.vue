@@ -57,6 +57,32 @@ async function updateStatus(orderId, status) {
 
   if (error) {
     console.error('Ошибка изменения статуса:', error)
+    return
+  }
+
+  // Если заказ завершён — отправляем Push
+  if (status === 'ready') {
+    const { data, error: pushError } =
+      await supabase.functions.invoke(
+        'send-order-ready',
+        {
+          body: {
+            orderId,
+          },
+        }
+      )
+
+    if (pushError) {
+      console.error(
+        'Ошибка отправки Push:',
+        pushError
+      )
+    } else {
+      console.log(
+        'Push отправлен:',
+        data
+      )
+    }
   }
 }
 

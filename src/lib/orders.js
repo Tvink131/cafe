@@ -42,5 +42,20 @@ export async function createOrder({
     throw itemsError
   }
 
+  const pushEndpoint = localStorage.getItem('push_endpoint')
+
+if (pushEndpoint) {
+  const { error: pushError } = await supabase
+    .from('push_subscriptions')
+    .update({
+      order_id: order.id,
+    })
+    .eq('endpoint', pushEndpoint)
+
+  if (pushError) {
+    console.error('Не удалось привязать Push к заказу:', pushError)
+  }
+}
+
   return order
 }
