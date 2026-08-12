@@ -53,7 +53,6 @@ const statusInfo = computed(() => {
     case 'ready':
       return {
         title: t('order.status.readyTitle'),
-        text: t('order.status.readyText'),
         type: 'ready',
       }
 
