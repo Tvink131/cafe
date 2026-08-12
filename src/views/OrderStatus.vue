@@ -32,6 +32,23 @@ async function loadOrder() {
   loading.value = false
 }
 
+function formatTableLabel(value) {
+  const tableValue = Number(value)
+
+  if (!Number.isFinite(tableValue) || tableValue <= 0) {
+    return '№0'
+  }
+
+  const floor = Math.floor(tableValue / 100)
+  const tableNumber = tableValue % 100
+
+  if (floor > 0 && tableNumber > 0) {
+    return `${floor} этаж №${tableNumber}`
+  }
+
+  return `№${tableValue}`
+}
+
 const statusInfo = computed(() => {
   if (!order.value) return null
 
@@ -126,7 +143,7 @@ onUnmounted(() => {
           </h1>
 
           <p class="mt-3 text-neutral-400">
-            {{ t('order.tableTitle') }} №{{ order.table_number }}
+            {{ t('order.tableTitle') }} {{ formatTableLabel(order.table_number) }}
           </p>
 
         </div>
@@ -208,7 +225,7 @@ onUnmounted(() => {
             </span>
 
             <span>
-              №{{ order.table_number }}
+              {{ formatTableLabel(order.table_number) }}
             </span>
           </div>
 

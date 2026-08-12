@@ -21,6 +21,20 @@ const comment = ref('')
 const loading = ref(false)
 const error = ref('')
 
+const tableOptions = [
+  { floor: 1, numbers: Array.from({ length: 12 }, (_, i) => i + 1) },
+  { floor: 2, numbers: Array.from({ length: 12 }, (_, i) => i + 1) },
+]
+
+function normalizeTableValue(value) {
+  if (!value) return ''
+
+  const [floor, number] = String(value).split('-')
+  if (!floor || !number) return Number(value)
+
+  return Number(floor) * 100 + Number(number)
+}
+
 async function submitOrder() {
   error.value = ''
 
@@ -43,7 +57,7 @@ if (cart.items.length === 0) {
 
   try {
     const order = await createOrder({
-      tableNumber: tableNumber.value,
+      tableNumber: normalizeTableValue(tableNumber.value),
       customerName: customerName.value,
       comment: comment.value,
       items: cart.items,
@@ -117,13 +131,19 @@ if (cart.items.length === 0) {
             {{ t('order.tablePlaceholder') }}
             </option>
 
-            <option
-              v-for="number in 30"
-              :key="number"
-              :value="number"
+            <optgroup
+              v-for="floor in tableOptions"
+              :key="floor.floor"
+              :label="`${floor.floor} этаж`"
             >
-              {{ t('order.table') }} №{{ number }}
-            </option>
+              <option
+                v-for="number in floor.numbers"
+                :key="`${floor.floor}-${number}`"
+                :value="`${floor.floor}-${number}`"
+              >
+                {{ t('order.table') }} №{{ number }}
+              </option>
+            </optgroup>
           </select>
         </div>
 

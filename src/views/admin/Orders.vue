@@ -107,6 +107,23 @@ function statusText(status) {
   return statuses[status] || status
 }
 
+function formatTableLabel(value) {
+  const tableValue = Number(value)
+
+  if (!Number.isFinite(tableValue) || tableValue <= 0) {
+    return '№0'
+  }
+
+  const floor = Math.floor(tableValue / 100)
+  const tableNumber = tableValue % 100
+
+  if (floor > 0 && tableNumber > 0) {
+    return `${floor} этаж №${tableNumber}`
+  }
+
+  return `№${tableValue}`
+}
+
 onMounted(async () => {
   await loadOrders()
 
@@ -195,7 +212,7 @@ onUnmounted(() => {
 
               <div class="mt-3 space-y-1 text-neutral-400">
                 <p>
-                  {{ t('admin.orders.table') }} №{{ order.table_number }}
+                  {{ t('admin.orders.table') }} {{ formatTableLabel(order.table_number) }}
                 </p>
 
                 <p>
