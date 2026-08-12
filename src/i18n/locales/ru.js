@@ -23,6 +23,15 @@ export default {
     manage: 'Управление блюдами',
     noCategory: 'Без категории',
 
+    fillAllNames: 'Заполните все три названия',
+    categoryUpdateFailed: 'Не удалось изменить категорию',
+    categoryCreateFailed: 'Не удалось создать категорию',
+    deleteCategoryConfirm: 'Удалить категорию? Блюда этой категории тоже могут быть затронуты.',
+    categoryDeleteFailed: 'Не удалось удалить категорию',
+    deleteItemConfirm: 'Вы действительно хотите удалить это блюдо?',
+    itemDeleteFailed: 'Не удалось удалить блюдо',
+    variants: 'Варианты:',
+
     form: {
       addTitle: 'Добавить блюдо',
       editTitle: 'Изменить блюдо',
@@ -48,7 +57,21 @@ export default {
       cancel: 'Отмена',
       save: 'Сохранить',
       create: 'Создать',
+      variantSectionTitle: 'Размеры / варианты',
+      addVariant: 'Добавить вариант',
+      emptyVariants: 'Если у блюда нет вариантов — оставь пустым.',
+      variantName: 'Название',
+      variantPrice: 'Цена',
     },
+  },
+
+  home: {
+    cafeLabel: 'Кафе "Sug\'diyona"',
+    notificationTitle: 'Получать уведомление?',
+    notificationText: 'Мы сообщим вам, когда ваш заказ будет готов.',
+    notificationEnable: 'Разрешить',
+    notificationConnecting: 'Подключение...',
+    notificationLater: 'Позже',
   },
 
   admin: {

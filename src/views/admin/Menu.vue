@@ -116,7 +116,7 @@ async function saveCategory() {
     !categoryForm.value.name_uz ||
     !categoryForm.value.name_en
   ) {
-    alert('Заполни все три названия')
+    alert(t('menu.fillAllNames'))
     return
   }
 
@@ -134,7 +134,7 @@ async function saveCategory() {
 
     if (error) {
       console.error(error)
-      alert('Не удалось изменить категорию')
+      alert(t('menu.categoryUpdateFailed'))
       return
     }
   } else {
@@ -148,7 +148,7 @@ async function saveCategory() {
 
     if (error) {
       console.error(error)
-      alert('Не удалось создать категорию')
+      alert(t('menu.categoryCreateFailed'))
       return
     }
   }
@@ -159,7 +159,7 @@ async function saveCategory() {
 
 async function deleteCategory(id) {
   const confirmed = confirm(
-    'Удалить категорию? Блюда этой категории тоже могут быть затронуты.'
+    t('menu.deleteCategoryConfirm')
   )
 
   if (!confirmed) return
@@ -171,7 +171,7 @@ async function deleteCategory(id) {
 
   if (error) {
     console.error(error)
-    alert('Не удалось удалить категорию')
+    alert(t('menu.categoryDeleteFailed'))
     return
   }
 
@@ -190,7 +190,7 @@ function categoryName(categoryId) {
 
 async function deleteItem(id) {
   const confirmed = confirm(
-    'Вы действительно хотите удалить это блюдо?'
+    t('menu.deleteItemConfirm')
   )
 
   if (!confirmed) return
@@ -202,7 +202,7 @@ async function deleteItem(id) {
 
   if (error) {
     console.error(error)
-    alert('Не удалось удалить блюдо')
+    alert(t('menu.itemDeleteFailed'))
     return
   }
 
@@ -313,7 +313,7 @@ onMounted(loadData)
           <div class="mt-4">
   <template v-if="item.menu_item_variants?.length">
     <p class="mb-2 text-sm text-neutral-500">
-      Варианты:
+      {{ t('menu.variants') }}
     </p>
 
     <div class="space-y-1">

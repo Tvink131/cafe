@@ -10,6 +10,16 @@ const languageField = (item, field) => {
   return item[`${field}_${locale.value}`] || item[`${field}_ru`]
 }
 
+function setVariantName(variant, value) {
+  ;['ru', 'uz', 'en'].forEach(language => {
+    variant[`name_${language}`] = value
+  })
+}
+
+function getVariantName(variant) {
+  return variant[`name_${locale.value}`] || variant.name_ru || ''
+}
+
 const props = defineProps({
   item: {
     type: Object,
@@ -470,7 +480,7 @@ if (validVariants.length > 0) {
             <div class="md:col-span-2">
   <div class="mb-3 flex items-center justify-between">
     <label class="font-medium">
-      Размеры / варианты
+      {{ t('menu.form.variantSectionTitle') }}
     </label>
 
     <button
@@ -479,7 +489,7 @@ if (validVariants.length > 0) {
       class="flex items-center gap-2 rounded-xl bg-neutral-800 px-4 py-2 hover:bg-neutral-700"
     >
       <Plus :size="18" />
-      Добавить вариант
+      {{ t('menu.form.addVariant') }}
     </button>
   </div>
 
@@ -487,7 +497,7 @@ if (validVariants.length > 0) {
     v-if="variants.length === 0"
     class="rounded-xl border border-dashed border-neutral-700 p-4 text-sm text-neutral-500"
   >
-    Если у блюда нет вариантов — оставь пустым.
+    {{ t('menu.form.emptyVariants') }}
   </div>
 
   <div
@@ -495,25 +505,22 @@ if (validVariants.length > 0) {
     :key="variant.id || index"
     class="mb-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4"
   >
-    <div class="grid gap-3 md:grid-cols-3">
+    <div class="grid gap-3 md:grid-cols-[1fr_auto]">
 
       <input
-        v-model="variant.name_ru"
+        :value="getVariantName(variant)"
+        @input="setVariantName(variant, $event.target.value)"
         class="input"
-        placeholder="Название RU, например 25 см"
+        :placeholder="t('menu.form.variantName')"
       />
 
-      <input
-        v-model="variant.name_uz"
-        class="input"
-        placeholder="Название UZ"
-      />
-
-      <input
-        v-model="variant.name_en"
-        class="input"
-        placeholder="Название EN"
-      />
+      <button
+        type="button"
+        @click="removeVariant(index)"
+        class="shrink-0 rounded-xl bg-red-500/10 px-4 text-red-400 hover:bg-red-500/20"
+      >
+        <Trash2 :size="20" />
+      </button>
 
     </div>
 
@@ -524,16 +531,8 @@ if (validVariants.length > 0) {
         type="number"
         min="0"
         class="input"
-        placeholder="Цена"
+        :placeholder="t('menu.form.variantPrice')"
       />
-
-      <button
-        type="button"
-        @click="removeVariant(index)"
-        class="shrink-0 rounded-xl bg-red-500/10 px-4 text-red-400 hover:bg-red-500/20"
-      >
-        <Trash2 :size="20" />
-      </button>
 
     </div>
   </div>

@@ -61,6 +61,12 @@ const content = {
     subtitle: 'Выберите блюда из меню и оформите заказ прямо со своего столика.',
     menu: 'Открыть меню',
     popular: 'Всё меню',
+    cafeLabel: 'Кафе "Sug\'diyona"',
+    notificationTitle: 'Получать уведомление?',
+    notificationText: 'Мы сообщим вам, когда ваш заказ будет готов.',
+    notificationEnable: 'Разрешить',
+    notificationConnecting: 'Подключение...',
+    notificationLater: 'Позже',
   },
 
   uz: {
@@ -68,6 +74,12 @@ const content = {
     subtitle: 'Menyudan taomlarni tanlang va buyurtmangizni stolingizdan turib bering.',
     menu: 'Menyuni ochish',
     popular: 'Barcha menyu',
+    cafeLabel: 'Kafe "Sug\'diyona"',
+    notificationTitle: 'Bildirishnoma olish?',
+    notificationText: 'Buyurtmangiz tayyor bo\'lganda sizga xabar beramiz.',
+    notificationEnable: 'Ruxsat berish',
+    notificationConnecting: 'Ulanmoqda...',
+    notificationLater: 'Keyinroq',
   },
 
   en: {
@@ -75,6 +87,12 @@ const content = {
     subtitle: 'Choose your dishes and place your order right from your table.',
     menu: 'Open menu',
     popular: 'Full menu',
+    cafeLabel: 'Cafe "Sug\'diyona"',
+    notificationTitle: 'Receive a notification?',
+    notificationText: 'We will notify you when your order is ready.',
+    notificationEnable: 'Allow',
+    notificationConnecting: 'Connecting...',
+    notificationLater: 'Later',
   },
 }
 
@@ -178,7 +196,7 @@ function changeLanguage(language) {
         <p
           class="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-neutral-500"
         >
-          Кафе "Sug'diyona"
+          {{ currentContent.cafeLabel }}
         </p>
 
 
@@ -247,11 +265,11 @@ function changeLanguage(language) {
         <div class="min-w-0 flex-1">
 
           <p class="font-semibold">
-            Получать уведомление?
+            {{ currentContent.notificationTitle }}
           </p>
 
           <p class="mt-1 text-sm leading-5 text-neutral-400">
-            Мы сообщим вам, когда ваш заказ будет готов.
+            {{ currentContent.notificationText }}
           </p>
 
           <div class="mt-4 flex gap-2">
@@ -262,7 +280,7 @@ function changeLanguage(language) {
               :disabled="notificationLoading"
               class="flex-1 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-neutral-200 disabled:opacity-50"
             >
-              {{ notificationLoading ? 'Подключение...' : 'Разрешить' }}
+              {{ notificationLoading ? currentContent.notificationConnecting : currentContent.notificationEnable }}
             </button>
 
             <button
@@ -270,7 +288,7 @@ function changeLanguage(language) {
               @click="closeNotificationPrompt"
               class="rounded-xl border border-neutral-700 px-4 py-2.5 text-sm font-medium text-neutral-300 transition hover:bg-neutral-800"
             >
-              Позже
+              {{ currentContent.notificationLater }}
             </button>
 
           </div>

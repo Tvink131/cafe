@@ -23,6 +23,15 @@ export default {
     manage: 'Dish management',
     noCategory: 'No category',
 
+    fillAllNames: 'Fill in all three names',
+    categoryUpdateFailed: 'Failed to update category',
+    categoryCreateFailed: 'Failed to create category',
+    deleteCategoryConfirm: 'Delete this category? Dishes in this category may also be affected.',
+    categoryDeleteFailed: 'Failed to delete category',
+    deleteItemConfirm: 'Are you sure you want to delete this dish?',
+    itemDeleteFailed: 'Failed to delete dish',
+    variants: 'Variants:',
+
     form: {
       addTitle: 'Add dish',
       editTitle: 'Edit dish',
@@ -48,7 +57,21 @@ export default {
       cancel: 'Cancel',
       save: 'Save',
       create: 'Create',
+      variantSectionTitle: 'Sizes / variants',
+      addVariant: 'Add variant',
+      emptyVariants: 'If the dish has no variants, leave it empty.',
+      variantName: 'Name',
+      variantPrice: 'Price',
     },
+  },
+
+  home: {
+    cafeLabel: 'Cafe "Sug\'diyona"',
+    notificationTitle: 'Receive a notification?',
+    notificationText: 'We will notify you when your order is ready.',
+    notificationEnable: 'Allow',
+    notificationConnecting: 'Connecting...',
+    notificationLater: 'Later',
   },
 
   admin: {

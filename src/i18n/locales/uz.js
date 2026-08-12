@@ -23,6 +23,15 @@ export default {
     manage: 'Taomlarni boshqarish',
     noCategory: 'Kategoriyasiz',
 
+    fillAllNames: 'Barcha uchta nomni to\'ldiring',
+    categoryUpdateFailed: 'Kategoriya yangilanmadi',
+    categoryCreateFailed: 'Kategoriya yaratib bo\'lmadi',
+    deleteCategoryConfirm: 'Kategoriyani o\'chirasizmi? Ushbu kategoriyadagi taomlar ham ta\'sirlanishi mumkin.',
+    categoryDeleteFailed: 'Kategoriya o\'chirib bo\'lmadi',
+    deleteItemConfirm: 'Haqiqatan ham bu taomni o\'chirmoqchimisiz?',
+    itemDeleteFailed: 'Taom o\'chirib bo\'lmadi',
+    variants: 'Variantlar:',
+
     form: {
       addTitle: 'Taom qo‘shish',
       editTitle: 'Taomni tahrirlash',
@@ -48,7 +57,21 @@ export default {
       cancel: 'Bekor qilish',
       save: 'Saqlash',
       create: 'Yaratish',
+      variantSectionTitle: 'O‘lchamlar / variantlar',
+      addVariant: 'Variant qo‘shish',
+      emptyVariants: 'Agar taomda variantlar bo\'lmasa — bo\'sh qoldiring.',
+      variantName: 'Nomi',
+      variantPrice: 'Narxi',
     },
+  },
+
+  home: {
+    cafeLabel: 'Kafe "Sug\'diyona"',
+    notificationTitle: 'Bildirishnoma olish?',
+    notificationText: 'Buyurtmangiz tayyor bo\'lganda sizga xabar beramiz.',
+    notificationEnable: 'Ruxsat berish',
+    notificationConnecting: 'Ulanmoqda...',
+    notificationLater: 'Keyinroq',
   },
 
   admin: {
