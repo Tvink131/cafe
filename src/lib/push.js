@@ -1,6 +1,14 @@
 import { supabase } from './supabase'
 
+// Временное отключение push-уведомлений.
+// Чтобы включить обратно — поменяйте значение на true.
+export const PUSH_NOTIFICATIONS_ENABLED = false
+
 const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY
+
+export function isPushNotificationsEnabled() {
+  return PUSH_NOTIFICATIONS_ENABLED
+}
 
 function urlBase64ToUint8Array(base64String) {
   if (!base64String) {
@@ -23,6 +31,13 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 export async function subscribeToPush(cafeId) {
+  if (!PUSH_NOTIFICATIONS_ENABLED) {
+    console.warn(
+      'Push-уведомления временно отключены. Чтобы включить их обратно, установите PUSH_NOTIFICATIONS_ENABLED = true в src/lib/push.js'
+    )
+    throw new Error('Push-уведомления временно отключены')
+  }
+
   console.log('1. Запуск Push')
 
   if (!('serviceWorker' in navigator)) {

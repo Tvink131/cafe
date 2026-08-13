@@ -101,7 +101,7 @@ async function createCategory() {
   const { data, error } = await supabase
     .from('menu_categories')
     .insert({
-      cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
+      cafe_id: 'e6151934-5ee6-4ed2-88eb-5e0a40d0d4c9',
       name_ru: newCategory.value.name_ru.trim(),
       name_uz: newCategory.value.name_uz.trim(),
       name_en: newCategory.value.name_en.trim(),
@@ -264,7 +264,7 @@ async function save() {
 
       price: Number(form.value.price),
       category_id: form.value.category_id,
-      cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
+      cafe_id: 'e6151934-5ee6-4ed2-88eb-5e0a40d0d4c9',
 
       is_available: form.value.is_available,
     }

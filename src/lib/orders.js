@@ -1,16 +1,38 @@
 import { supabase } from './supabase'
 
+const CAFE_ID = 'e6151934-5ee6-4ed2-88eb-5e0a40d0d4c9'
+
+async function getNextOrderNumber() {
+  const { data, error } = await supabase
+    .from('orders')
+    .select('order_number')
+    .eq('cafe_id', CAFE_ID)
+    .order('order_number', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  if (error) {
+    throw error
+  }
+
+  return data ? Number(data.order_number) + 1 : 1
+}
+
 export async function createOrder({
   tableNumber,
   customerName,
   comment,
   items,
 }) {
-  // Создаём заказ
+  const orderNumber = await getNextOrderNumber()
+
+  console.log('НОВЫЙ НОМЕР ЗАКАЗА:', orderNumber)
+
   const { data: order, error: orderError } = await supabase
     .from('orders')
     .insert({
-      cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
+      cafe_id: CAFE_ID,
+      order_number: orderNumber,
       table_number: Number(tableNumber),
       customer_name: customerName.trim(),
       comment: comment?.trim() || null,
@@ -22,20 +44,19 @@ export async function createOrder({
     throw orderError
   }
 
-const orderItems = items.map(item => ({
-  order_id: order.id,
-  menu_item_id: item.id,
-  variant_id: item.variant_id || null,
-  quantity: item.quantity,
-  price: Number(item.price),
-}))
+  const orderItems = items.map(item => ({
+    order_id: order.id,
+    menu_item_id: item.id,
+    variant_id: item.variant_id || null,
+    quantity: item.quantity,
+    price: Number(item.price),
+  }))
 
   const { error: itemsError } = await supabase
     .from('order_items')
     .insert(orderItems)
 
   if (itemsError) {
-    // Если товары не записались — удаляем заказ
     await supabase
       .from('orders')
       .delete()
@@ -43,49 +64,6 @@ const orderItems = items.map(item => ({
 
     throw itemsError
   }
-
-  // Привязываем текущую Push-подписку к заказу
-  // Привязываем текущую Push-подписку к заказу
-try {
-  const registration = await navigator.serviceWorker.ready
-
-  const subscription =
-    await registration.pushManager.getSubscription()
-
-  if (!subscription) {
-    console.log('Push-подписка не найдена')
-  } else {
-    const subscriptionJson = subscription.toJSON()
-
-    const { data, error } = await supabase.rpc(
-      'save_push_subscription',
-      {
-        p_cafe_id: 'c29cfac7-29e6-42b2-b3e5-20808682fcb7',
-        p_endpoint: subscription.endpoint,
-        p_p256dh: subscriptionJson.keys?.p256dh,
-        p_auth: subscriptionJson.keys?.auth,
-        p_order_id: order.id,
-      }
-    )
-
-    if (error) {
-      console.error(
-        'ОШИБКА СОХРАНЕНИЯ PUSH:',
-        error
-      )
-    } else {
-      console.log(
-        'PUSH ПРИВЯЗАН:',
-        data
-      )
-    }
-  }
-} catch (error) {
-  console.error(
-    'ОШИБКА PUSH:',
-    error
-  )
-}
 
   return order
 }

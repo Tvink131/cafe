@@ -10,11 +10,14 @@ import {
 } from 'lucide-vue-next'
 
 import { onMounted, ref } from 'vue'
-import { subscribeToPush } from '../lib/push'
-
-
+import {
+  subscribeToPush,
+  isPushNotificationsEnabled,
+} from '../lib/push'
 
 onMounted(() => {
+  if (!isPushNotificationsEnabled()) return
+
   setTimeout(() => {
     if (
       'Notification' in window &&
@@ -28,6 +31,11 @@ const showNotificationPrompt = ref(false)
 const notificationLoading = ref(false)
 
 async function enableNotifications() {
+  if (!isPushNotificationsEnabled()) {
+    showNotificationPrompt.value = false
+    return
+  }
+
   notificationLoading.value = true
 
   try {
